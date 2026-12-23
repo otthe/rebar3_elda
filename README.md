@@ -80,7 +80,7 @@ Write your first Elda module, `src/greeter.elda`:
 module greeter
 
 pub hello(Name) ->
-    println("Hello, ~ts!", [Name])
+    print("Hello, ~ts!", [Name])
 ```
 
 Run it:
@@ -104,7 +104,7 @@ An Elda project needs Elda in two places, for two different reasons:
 | Setting | Why |
 |---|---|
 | `plugins` → `rebar3_elda` | **Build time:** compiles your `.elda` files. |
-| `deps` → `elda`, plus `elda` in your `.app.src` `applications` | **Run time:** provides `println`, `input`, `inspect` and the other built-in functions that Elda code can call. |
+| `deps` → `elda`, plus `elda` in your `.app.src` `applications` | **Run time:** provides `print`, `inspect` and `input`, the built-in functions that Elda code can call. |
 
 rebar3 doesn't include plugins in what it ships with your application, so
 the run-time entry is needed even though the plugin uses Elda too.
@@ -129,7 +129,7 @@ the run-time entry is needed even though the plugin uses Elda too.
 
 If you leave out the `applications` entry, `rebar3 shell` and
 `rebar3 eunit` still work, but a release built with `rebar3 release` won't
-include Elda, and the first call to `println` crashes with `undef`.
+include Elda, and the first call to `print` crashes with `undef`.
 
 ### Pinning a version
 
@@ -256,7 +256,7 @@ defined in an Erlang module of the same project.
 
 At run time, Elda code is ordinary Erlang code. The only extra piece is
 the `elda` application, which provides the built-in functions such as
-`println`.
+`print`.
 
 ---
 
@@ -267,7 +267,7 @@ The plugin isn't loaded. Check that it's listed under `plugins` (not
 `project_plugins` or `deps`) in `rebar.config`, then run
 `rebar3 plugins list`.
 
-**The program crashes with `undef` for `elda_io:println/1` (or `input`,
+**The program crashes with `undef` for `elda_io:print/1` (or `input`,
 `inspect` ...).**
 Elda is missing as a run-time dependency. Add it to `deps` in
 `rebar.config` **and** to `applications` in your `.app.src`. See

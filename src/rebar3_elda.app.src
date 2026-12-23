@@ -6,4 +6,4 @@
   {env, []},
   {modules, []},
   {licenses, ["Apache-2.0"]},
-  {links, ["https://github.com/otthe/rebar3_elda.git"]}]}.
+  {links, [{"GitHub", "https://github.com/otthe/rebar3_elda"}]}]}.
